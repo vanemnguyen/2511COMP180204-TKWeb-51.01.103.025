@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Ứng dụng Quản lý Sản phẩm</title>
+<style>
+  table {
+    width: 600px;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+  #product{
+    width: 300px;
+    height: 30px;
+    margin-top: 25px;
+    margin-left: 20px;
+  }
+  #btn-add{
+    height:36px;
+    background-color:yellow;
+  }
+  .search-product{
+     border:1px solid grey;
+     height:90px;
+     width:400px;
+     background-color: rgb(32, 148, 237);
+  }
+
+  </style>
+</head>
+<body>
+<h3>Add New Product</h3>
+<div class="search-product">
+<input type="text" id="product" placeholder="New Product">
+<button onclick="addProduct()" id="btn-add">Add</button>
+</div>
+
+<h3>Display All Product</h3>
+<p><b>Product Name</b> <span id="count"></span></p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <tbody id="list"></tbody>
+</table>
+
+<script>
+  // Mảng chứa danh sách sản phẩm ban đầu
+  var products = [
+    "Sony Xperia",
+    "Samsung Galaxy",
+    "Nokia 6",
+    "Xiaomi Redmi Note 4",
+    "Apple iPhone 6S",
+    "Xiaomi Mi 5s Plus",
+    "Apple iPhone 8 Plus",
+    "Fujitsu F-04E",
+    "Oppo A71"
+  ];
+
+  // Hàm hiển thị danh sách sản phẩm
+  function showProducts() {
+    var list = document.getElementById("list");
+    var count = document.getElementById("count");
+    list.innerHTML = "";
+    for (var i = 0; i < products.length; i++) {
+      list.innerHTML +=
+        "<tr>" +
+        "<td style='background-color: rgb(32,148,237);'>" + products[i] + "</td>" +
+        "<td><button onclick='editProduct(" + i + ")'>Edit</button></td>" +
+        "<td><button onclick='deleteProduct(" + i + ")'>Delete</button></td>" +
+        "</tr>";
+    }
+    count.innerText = products.length + " products";
+  }
+
+  // Hàm thêm sản phẩm
+  function addProduct() {
+    var name = document.getElementById("product").value;
+    if (name == "") {
+      alert("Vui lòng nhập tên sản phẩm!");
+    } else {
+      products.push(name);
+      document.getElementById("product").value = "";
+      showProducts();
+    }
+  }
+
+  // Hàm sửa sản phẩm
+  function editProduct(i) {
+    var newName = prompt("Nhập tên mới cho sản phẩm:", products[i]);
+    if (newName != null && newName != "") {
+      products[i] = newName;
+      showProducts();
+    }
+  }
+
+  // Hàm xóa sản phẩm
+  function deleteProduct(i) {
+    if (confirm("Bạn có chắc muốn xóa sản phẩm này không?")) {
+      products.splice(i, 1);
+      showProducts();
+    }
+  }
+
+  // Gọi hiển thị ban đầu
+  showProducts();
+</script>
+</body>
+</html>

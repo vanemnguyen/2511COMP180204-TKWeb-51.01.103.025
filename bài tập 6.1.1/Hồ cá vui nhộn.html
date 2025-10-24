@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="mystyle.css">
+    <title>Hồ cá vui nhộn</title>
+    <style>
+         button {
+        margin: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: rgba(0, 0, 0, 0.6);
+        color: white;
+        border: none;
+        border-radius: 30px;
+  }
+  body{
+    background-color: rgb(41, 197, 249);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  button{
+    float:right;
+  }
+
+    </style>
+</head>
+<body>
+    <audio controls>
+        <source src="music/Baby Shark.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <button onclick="doiNenAnh()">Đổi nền ảnh</button>
+
+<script>
+  const dsAnh = [
+    'images/bien1.jpg',
+    'images/bien2.jpg',
+    'images/bien3.jpg'
+  ];
+  let i = 0;
+
+  function doiNenAnh() {
+    i = (i + 1) % dsAnh.length;
+    document.body.style.backgroundImage = `url(${dsAnh[i]})`;
+  }
+</script>
+
+
+    <div id="content">
+        <div id="shark"><img src="images/shark.png" width="auto" height="auto"></div>
+    </div>
+    <div id="content">
+        <div id="turtle"><img src="images/turtle.png" width="auto" height="auto"></div>
+    </div>
+    <div id="content">
+        <div id="goldFishSchool"><img src="images/goldFishSchool.png" width="auto" height="auto"></div>
+    </div>
+    <div id="content">
+        <div id="faintSchool"><img src="images/faintSchool.png" width="auto" height="auto"></div>
+    </div>
+    <div id="content">
+        <div id="diver1"><img src="images/diver1.png" width="auto" height="auto"></div>
+    </div>
+    <div id="content">
+        <div id="diver2"><img src="images/diver2.png" width="auto" height="auto"></div>
+    </div>
+    <div id="content">
+        <div id="diver3"><img src="images/diver3.png" width="auto" height="auto"></div>
+    </div>
+</body>
+</html>

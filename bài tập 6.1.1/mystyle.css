@@ -1,0 +1,145 @@
+#shark {
+  position: absolute;
+  left: 100px;
+  top: 400px;
+  animation-name: Shark;
+  animation-duration: 8s;                
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  transform-origin: center;
+}
+@keyframes Shark {
+  0%   { left: 100px; top: 400px; transform: scaleX(1)   rotate(0deg); }
+  20%  { left: 320px; top: 400px; transform: scaleX(1)   rotate(-4deg); }
+  40%  { left: 520px; top: 300px; transform: scaleX(1)   rotate(-6deg); }
+  55%  { left: 640px; top: 120px; transform: scaleX(1)   rotate(-8deg); }
+  75%  { left: 520px; top: 220px; transform: scaleX(-1)  rotate(6deg); } /* quay ngược */
+  100% { left: 100px; top: 400px; transform: scaleX(-1)  rotate(0deg); }
+}
+
+
+#turtle {
+  position: absolute;
+  left: 500px;
+  top: 200px;
+  animation-name: Turtle;
+  animation-duration: 28s;              
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  transform-origin: center;
+}
+@keyframes Turtle {
+  0%   { left: 150px; top: 450px; transform: scaleX(1) rotate(0deg); }
+  20%  { left: 320px; top: 450px; transform: scaleX(1) rotate(-2deg); }
+  40%  { left: 520px; top: 360px; transform: scaleX(1) rotate(-3deg); }
+  60%  { left: 580px; top: 300px; transform: scaleX(-1) rotate(3deg); }
+  80%  { left: 420px; top: 380px; transform: scaleX(-1) rotate(2deg); }
+  100% { left: 150px; top: 450px; transform: scaleX(1) rotate(0deg); }
+}
+
+
+#goldFishSchool {
+  position: absolute;
+  left: 100px;
+  top: 400px;
+  animation-name: GoldFishSchool;
+  animation-duration: 12s;               
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  transform-origin: center;
+}
+@keyframes GoldFishSchool {
+  0%   { left: 100px; top: 420px; transform: translateY(0) scale(1); }
+  15%  { left: 260px; top: 420px; transform: translateY(-6px) scale(1.02); }
+  35%  { left: 460px; top: 320px; transform: translateY(-12px) scale(1.05); }
+  50%  { left: 620px; top: 110px; transform: translateY(-18px) scale(1.02); }
+  70%  { left: 520px; top: 210px; transform: translateY(-8px) scale(-1,1); } 
+  100% { left: 100px; top: 420px; transform: translateY(0) scale(1); }
+}
+
+
+#diver1 {
+  position: absolute;
+  left: 100px;
+  top: 400px;
+  animation-name: Diver1;
+  animation-duration: 18s;               
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  transform-origin: center;
+}
+@keyframes Diver1 {
+  0%   { left: 100px; top: 400px; transform: scaleX(1) rotate(0deg); }
+  25%  { left: 300px; top: 400px; transform: scaleX(1) rotate(-3deg); }
+  50%  { left: 520px; top: 280px; transform: scaleX(1) rotate(-6deg); }
+  70%  { left: 620px; top: 120px; transform: scaleX(-1) rotate(5deg); }
+  100% { left: 100px; top: 400px; transform: scaleX(-1) rotate(0deg); }
+}
+
+
+#diver2 {
+  position: absolute;
+  left: 100px;
+  top: 400px;
+  animation-name: Diver2;
+  animation-duration: 22s;               
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  transform-origin: center;
+}
+@keyframes Diver2 {
+  0%   { left: 120px; top: 420px; transform: scaleX(1) rotate(0deg); }
+  25%  { left: 320px; top: 420px; transform: scaleX(1) rotate(-2deg); }
+  50%  { left: 520px; top: 300px; transform: scaleX(1) rotate(-4deg); }
+  75%  { left: 620px; top: 150px; transform: scaleX(-1) rotate(4deg); }
+  100% { left: 120px; top: 420px; transform: scaleX(-1) rotate(0deg); }
+}
+
+
+#diver3 {
+  position: absolute;
+  left: 100px;
+  top: 400px;
+  animation-name: Diver3;
+  animation-duration: 20s;               
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  transform-origin: center;
+}
+@keyframes Diver3 {
+  0%   { left: 140px; top: 430px; transform: scaleX(1) rotate(0deg); }
+  20%  { left: 340px; top: 430px; transform: scaleX(1) rotate(-3deg); }
+  45%  { left: 540px; top: 320px; transform: scaleX(1) rotate(-5deg); }
+  70%  { left: 630px; top: 140px; transform: scaleX(-1) rotate(5deg); }
+  100% { left: 140px; top: 430px; transform: scaleX(-1) rotate(0deg); }
+}
+
+
+#faintSchool {
+  position: absolute;
+  left: 200px;              
+  bottom: 20px;            
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 0 8px rgba(255,255,255,0.25);
+  animation-name: faintSchool;
+  animation-duration: 5s;   
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  opacity: 0;
+}
+@keyframes faintSchool {
+  0%   { transform: translateY(0) scale(0.6);  opacity: 0; }
+  10%  { opacity: 0.9; }
+  60%  { transform: translateY(-220px) scale(1.0); opacity: 0.8; }
+  100% { transform: translateY(-280px) scale(1.1); opacity: 0; }
+}

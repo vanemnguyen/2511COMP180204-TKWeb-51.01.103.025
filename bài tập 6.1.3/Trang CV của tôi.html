@@ -1,0 +1,325 @@
+  <!doctype html>
+  <html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CV - Mẫu 2 cột</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <style>
+      :root{
+        --left-bg: #222;          /* nền cột trái */
+        --left-contrast: #ffffff;
+        --right-bg: #f6f6f6;      /* nền cột phải */
+        --accent: #e6e6e6;
+        --card-radius: 8px;
+        --max-width: 950px;
+      }
+
+      *{box-sizing:border-box}
+      body{
+        margin:20px;
+        font-family: "Montserrat", sans-serif;
+        background: #fff;
+        display:flex;
+        justify-content:center;
+      }
+
+      .cv {
+        width:100%;
+        max-width:var(--max-width);
+        background:var(--right-bg);
+        border-radius:var(--card-radius);
+        box-shadow:0 6px 18px rgba(0,0,0,0.08);
+        overflow:hidden;
+        display:flex;
+        min-height:700px;
+      }
+
+      /* Left sidebar (40%) */
+      .sidebar{
+        width:40%;
+        background: linear-gradient(180deg, var(--left-bg), #1f1f1f);
+        color:var(--left-contrast);
+        padding:30px;
+        display:flex;
+        flex-direction:column;
+        gap:22px;
+      }
+
+      .avatar {
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:12px;
+      }
+
+      .avatar .photo{
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        background: url('imgs/mypicture.jpg') center/cover no-repeat;
+        border:6px solid rgba(255,255,255,0.08);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3) inset;
+      }
+
+      .avatar h3{
+        margin:0;
+        font-family:'Bebas Neue', sans-serif;
+        letter-spacing:2px;
+        font-size:28px;
+      }
+
+      .avatar p.position{
+        margin:0;
+        font-size:13px;
+        opacity:0.85;
+      }
+
+      .section-title{
+        font-weight:700;
+        font-size:14px;
+        letter-spacing:1px;
+        margin-bottom:8px;
+        text-transform:uppercase;
+      }
+
+      .about {
+        font-size:13px;
+        line-height:1.5;
+        color: rgba(255,255,255,0.9);
+      }
+
+      .contact .item{
+        font-size:13px;
+        margin-bottom:8px;
+        color: rgba(255,255,255,0.95);
+      }
+
+      .skills .skill{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:12px;
+        margin:10px 0;
+      }
+      .skills .skill .name{ width:28%; font-size:13px; opacity:0.95; }
+      .skills .skill .bar{
+        width:72%;
+        height:10px;
+        background: rgba(255,255,255,0.12);
+        border-radius:6px;
+        overflow:hidden;
+        position:relative;
+      }
+      .skills .skill .bar > i{
+        display:block;
+        height:100%;
+        background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.85) 100%);
+        width:50%; /* tùy chỉnh */
+        border-radius:6px;
+      }
+
+      .reference .ref-item{
+        font-size:13px;
+        margin-bottom:12px;
+        opacity:0.95;
+      }
+
+      /* Right content (60%) */
+      .content{
+        width:60%;
+        background:var(--right-bg);
+        padding:28px 32px;
+      }
+
+      .header {
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:16px;
+        border-bottom:3px solid var(--accent);
+        padding-bottom:14px;
+      }
+
+      .header .name{
+        font-family:'Bebas Neue', sans-serif;
+        font-size:42px;
+        letter-spacing:2px;
+        margin:0;
+      }
+
+      .header .title{
+        font-size:13px;
+        margin-top:6px;
+        color:#666;
+        font-weight:600;
+      }
+
+      .section{
+        margin-top:18px;
+        padding-bottom:8px;
+        border-bottom:1px dashed #ddd;
+      }
+
+      .section h4{
+        margin:6px 0 12px;
+        font-size:15px;
+        letter-spacing:1px;
+      }
+
+      .edu-item, .exp-item{
+        margin-bottom:14px;
+        font-size:14px;
+        color:#333;
+      }
+
+      .edu-item .year, .exp-item .year{
+        font-weight:700;
+        margin-bottom:6px;
+      }
+
+      .exp-item p, .edu-item p{
+        margin:0;
+        color:#444;
+        line-height:1.45;
+        font-size:13px;
+      }
+
+      /* Small screens */
+      @media (max-width:880px){
+        .cv{flex-direction:column}
+        .sidebar, .content{width:100%}
+        .avatar{flex-direction:row; align-items:center}
+        .avatar .photo{width:80px;height:80px}
+        .header{flex-direction:column; align-items:flex-start}
+      }
+
+      /* Print-friendly */
+      @media print{
+        body{margin:0}
+        .cv{box-shadow:none;border-radius:0}
+        .sidebar{background:#222!important;color:#fff}
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="cv">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="avatar">
+          <div class="photo" id="photo"></div>
+          <div style="text-align:center">
+            <h3>Nguyen Van EM</h3>
+            <p class="position">Frontend Developer</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">About Me</div>
+          <div class="about">
+            Tôi là sinh viên năm nhất với niềm đam mê tạo giao diện đẹp, thân thiện. Có kinh nghiệm React, HTML, CSS và tối ưu responsive.
+          </div>
+        </div>
+
+        <div class="contact">
+          <div class="section-title">Contact</div>
+          <div class="item">📍 TPHCM, Việt Nam</div>
+          <div class="item">📞 0123 456 789</div>
+          <div class="item">✉️ emvan2534@gmail.com</div>
+          <div class="item">💼 github.comgvanemnguyen</div>
+        </div>
+
+        <div class="skills">
+          <div class="section-title">Skills</div>
+
+          <div class="skill">
+            <div class="name">HTML</div>
+            <div class="bar"><i style="width:90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">CSS</div>
+            <div class="bar"><i style="width:85%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">JavaScript</div>
+            <div class="bar"><i style="width:75%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="name">Photoshop</div>
+            <div class="bar"><i style="width:60%"></i></div>
+          </div>
+        </div>
+
+        <div class="reference">
+          <div class="section-title">Reference</div>
+          <div class="ref-item">
+            Mr. Phuc Hau<br>
+            Position: Senior Manager<br>
+            Contact: 0123456789
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <main class="content">
+        <header class="header">
+          <div>
+            <h1 class="name">NGUYEN VAN EM</h1>
+            <div class="title">Title: FRONTEND DEVELOPER</div>
+          </div>
+          <div style="min-width:150px;text-align:right;color:#777;font-size:13px">
+            <div>Facebook:Văn Em</div>
+            <div>Tik Tok:cudamsamset070</div>
+          </div>
+        </header>
+
+        <section class="section">
+          <h4>Education</h4>
+
+          <div class="edu-item">
+            <div class="year">2013 - 2018</div>
+            <p>Trường Tiểu Học Trần Đại Nghĩa</p>
+          </div>
+
+          <div class="edu-item">
+            <div class="year">2018 - 2022</div>
+            <p>Trường THCS Võ Thị Sáu</p>
+          </div>
+          <div class="edu-item">
+            <div class="year">2022 - 2025</div>
+            <p>Trường THPT Điền Hải</p>
+          </div>
+          <div class="edu-item">
+            <div class="year">2025 - nay</div>
+            <p><strong>Trường Đại Học Sư Phạm TPHCM</strong> chuyên ngành sư phạm tin học.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h4>Sở thích</h4>
+
+          <div class="exp-item">
+            <div class="year">Học tập,chơi cờ vua,lập trình</div>
+            <p>Sở thích của tôi là lập trình, vì nó giúp tôi thỏa sức sáng tạo và biến những ý tưởng thành hiện thực. Mỗi khi viết ra một đoạn mã và nhìn chương trình hoạt động đúng như mong muốn, tôi cảm thấy rất vui và tự hào. Lập trình không chỉ giúp tôi rèn luyện tư duy logic, kiên nhẫn và khả năng giải quyết vấn đề, mà còn mở ra nhiều cơ hội để học hỏi những công nghệ mới. Với tôi, lập trình không chỉ là một công việc, mà còn là niềm đam mê mang lại niềm vui và động lực mỗi ngày.</p>
+          </div>
+        </section>
+
+        <section style="margin-top:18px">
+          <h4>Additional</h4>
+          <p style="font-size:13px;color:#444">Hãy cùng tôi viết tiếp ước mơ lập trình.</p>
+        </section>
+      </main>
+
+    </div>
+
+  
+  </body>
+  </html>
